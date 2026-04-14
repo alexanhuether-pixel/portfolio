@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alexa N. Huether, CFA — Portfolio</title>
+  <style>
+    :root {
+      --navy:    #0d1b2a;
+      --teal:    #1b4f4a;
+      --green:   #2d8a6e;
+      --sage:    #5aad8f;
+      --gold:    #c9a84c;
+      --cream:   #f4f1eb;
+      --white:   #ffffff;
+      --gray:    #8a9bb0;
+      --light:   #eef2f7;
+      --text:    #1a2332;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13, 27, 42, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #bcc8d8;
+      text-decoration: none;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--navy) 0%, var(--teal) 60%, #1d6b52 100%);
+      display: flex;
+      align-items: center;
+      padding: 80px 10vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-content { position: relative; max-width: 700px; }
+
+    .hero-eyebrow {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 20px;
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: normal;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-name span { color: var(--gold); }
+
+    .hero-title {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 1rem;
+      color: #a0bbd0;
+      letter-spacing: 1px;
+      margin-bottom: 32px;
+    }
+
+    .hero-tagline {
+      font-size: 1.2rem;
+      color: #c8dde8;
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 44px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #d4e8f0;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 2px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: bold;
+    }
+
+    .btn-primary:hover { background: #e0be6a; }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.7);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    }
+
+    /* ── SECTIONS ────────────────────────────────────────── */
+    section { padding: 100px 10vw; }
+
+    .section-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: normal;
+      color: var(--navy);
+      margin-bottom: 56px;
+      line-height: 1.2;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    /* ── EXPERTISE ───────────────────────────────────────── */
+    #expertise { background: var(--light); }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .expertise-card {
+      background: var(--white);
+      padding: 36px 28px;
+      border-top: 3px solid var(--green);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .expertise-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+
+    .expertise-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .expertise-card h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .expertise-card p {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    /* ── EXPERIENCE ──────────────────────────────────────── */
+    #experience { background: var(--white); }
+
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0 48px;
+      padding: 44px 0;
+      border-bottom: 1px solid #e4eaf2;
+    }
+
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-meta {
+      padding-top: 4px;
+    }
+
+    .exp-period {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      color: var(--sage);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .exp-location {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .exp-body {}
+
+    .exp-company {
+      font-size: 1.25rem;
+      color: var(--navy);
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .exp-role {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.9rem;
+      color: var(--teal);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .exp-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exp-highlights li {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem;
+      color: #3a4a5c;
+      line-height: 1.65;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .exp-highlights li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--sage);
+      font-weight: bold;
+    }
+
+    .exp-tag {
+      display: inline-block;
+      background: #eef7f3;
+      color: var(--teal);
+      border: 1px solid #b8ddd0;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      margin-top: 14px;
+      margin-right: 6px;
+    }
+
+    /* ── EDUCATION ───────────────────────────────────────── */
+    #education { background: var(--navy); }
+
+    #education .section-label { color: var(--sage); }
+    #education .section-title { color: var(--white); }
+    #education .section-title em { color: var(--gold); }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .edu-card {
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--gold);
+    }
+
+    .edu-card:hover { border-color: rgba(201,168,76,0.4); }
+
+    .edu-school {
+      font-size: 1.1rem;
+      color: var(--white);
+      font-weight: bold;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .edu-sub {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      color: var(--sage);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .edu-degree {
+      font-style: italic;
+      color: #c8dde8;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .edu-details {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edu-details li {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.83rem;
+      color: #8a9bb0;
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .edu-details li::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: var(--sage);
+    }
+
+    .edu-years {
+      position: absolute;
+      top: 40px; right: 36px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 1px;
+    }
+
+    /* ── STATS ───────────────────────────────────────────── */
+    #stats {
+      background: var(--teal);
+      padding: 80px 10vw;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      color: var(--gold);
+      font-weight: normal;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.8rem;
+      color: #a8cfc4;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    /* ── CREDENTIALS ─────────────────────────────────────── */
+    #credentials { background: var(--cream); }
+
+    .cred-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .cred-section h3 {
+      font-size: 1.05rem;
+      color: var(--teal);
+      margin-bottom: 20px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #d4c9b8;
+    }
+
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cert-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .cert-icon {
+      width: 28px; height: 28px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--white);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cert-list .cert-note {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    .lang-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lang-item { }
+
+    .lang-name {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .lang-level {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+
+    .lang-bar {
+      height: 4px;
+      background: #d4c9b8;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .lang-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--teal), var(--sage));
+      border-radius: 2px;
+    }
+
+    /* ── CONTACT ─────────────────────────────────────────── */
+    #contact {
+      background: var(--navy);
+      text-align: center;
+      padding: 100px 10vw;
+    }
+
+    #contact .section-label { color: var(--sage); }
+
+    .contact-heading {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--white);
+      margin-bottom: 20px;
+      font-weight: normal;
+    }
+
+    .contact-heading em { color: var(--gold); font-style: italic; }
+
+    .contact-sub {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 500px;
+      margin: 0 auto 44px;
+      line-height: 1.7;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #bcc8d8;
+      text-decoration: none;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem;
+      padding: 14px 24px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.35);
+      color: var(--white);
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: #060e18;
+      text-align: center;
+      padding: 28px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      color: #3a4a5c;
+      letter-spacing: 1px;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 18px; }
+      .nav-links a { font-size: 0.72rem; }
+
+      section { padding: 70px 6vw; }
+      #hero { padding: 100px 6vw 60px; }
+
+      .exp-item { grid-template-columns: 1fr; gap: 12px; }
+      .exp-meta { display: flex; gap: 20px; padding-top: 0; }
+
+      .cred-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ── FADE-IN ANIMATION ───────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">ANH</a>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Finance &bull; Impact Investing &bull; Latin America</p>
+    <h1 class="hero-name">Alexa N.<br>Huether, <span>CFA</span></h1>
+    <p class="hero-title">MBA &amp; MIA Candidate, Wharton &amp; Lauder &bull; University of Pennsylvania</p>
+    <p class="hero-tagline">
+      Credit research analyst turned impact investor, bridging emerging market finance
+      with sustainable development across Latin America.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">CFA Charterholder</span>
+      <span class="badge">LatAm Credit Research</span>
+      <span class="badge">Impact Investing</span>
+      <span class="badge">Sustainable Finance</span>
+      <span class="badge">5 Languages</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View Experience</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="fade-in">
+      <div class="stat-number">94</div>
+      <div class="stat-label">LatAm corporates<br>covered at Jefferies</div>
+    </div>
+    <div class="fade-in">
+      <div class="stat-number">$2B</div>
+      <div class="stat-label">Balance sheet<br>managed</div>
+    </div>
+    <div class="fade-in">
+      <div class="stat-number">60+</div>
+      <div class="stat-label">Emerging market<br>asset managers served</div>
+    </div>
+    <div class="fade-in">
+      <div class="stat-number">40+</div>
+      <div class="stat-label">Government &amp;<br>executive meetings led</div>
+    </div>
+    <div class="fade-in">
+      <div class="stat-number">5</div>
+      <div class="stat-label">Languages spoken</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <p class="section-label">What I Do</p>
+  <h2 class="section-title">Areas of <em>Expertise</em></h2>
+  <div class="expertise-grid">
+    <div class="expertise-card fade-in">
+      <div class="expertise-icon">📊</div>
+      <h3>Credit &amp; Financial Analysis</h3>
+      <p>Three-statement modeling, DCF, restructuring, debt sustainability analysis, and comparable company analysis across the capital structure for EM corporates and quasi-sovereigns.</p>
+    </div>
+    <div class="expertise-card fade-in">
+      <div class="expertise-icon">🌎</div>
+      <h3>Latin American Markets</h3>
+      <p>Deep expertise in LatAm credit across Utilities, Petrochemicals, Pulp &amp; Paper, Protein, Oil &amp; Gas, Mining, and Real Estate. Direct relationships with government officials and executives across the region.</p>
+    </div>
+    <div class="expertise-card fade-in">
+      <div class="expertise-icon">🌿</div>
+      <h3>Impact &amp; Sustainable Investing</h3>
+      <p>Growth-stage sustainability equity due diligence, ESG integration in credit research, and project finance structuring for climate and agtech ventures targeting institutional impact investors.</p>
+    </div>
+    <div class="expertise-card fade-in">
+      <div class="expertise-icon">🏗️</div>
+      <h3>Project Finance &amp; Structuring</h3>
+      <p>Capital structure analysis, debt and equity tranching, SPV formation, and blended capital structures — with hands-on experience structuring agroforestry project finance vehicles in Brazil.</p>
+    </div>
+    <div class="expertise-card fade-in">
+      <div class="expertise-icon">🎯</div>
+      <h3>Investment Strategy &amp; Research</h3>
+      <p>Sector thesis development, competitive landscape analysis, target company sourcing, exit valuation modeling, and KPI framework design for growth equity portfolios.</p>
+    </div>
+    <div class="expertise-card fade-in">
+      <div class="expertise-icon">🤝</div>
+      <h3>Investor Relations &amp; Fundraising</h3>
+      <p>Developing investor-facing materials, crafting financial and impact narratives, and sourcing warm introductions to global impact investors across equity and project finance vehicles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Career</p>
+  <h2 class="section-title">Professional <em>Experience</em></h2>
+
+  <div class="exp-list">
+
+    <!-- Courageous Land -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-period">Fall 2025–Present</div>
+        <div class="exp-location">São Paulo, Brazil (Remote)</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-company">Courageous Land</div>
+        <div class="exp-role">MBA Finance + Strategy Intern — Seed Stage Climate &amp; AgTech Startup</div>
+        <ul class="exp-highlights">
+          <li>Worked directly with the CEO and CFO to structure and launch a project-finance SPV in Brazil to scale agroforestry, including analysis of capital structure, debt and equity tranches, legal domicile, and investor terms.</li>
+          <li>Developed initial investor-facing materials shaping financial, governance, and impact narratives for international climate and catalytic investors.</li>
+          <li>Supported fundraising across equity and project finance vehicles, leveraging Wharton and professional networks to source warm introductions to global impact investors, working in English and Portuguese.</li>
+        </ul>
+        <span class="exp-tag">Project Finance</span>
+        <span class="exp-tag">SPV Structuring</span>
+        <span class="exp-tag">Climate &amp; AgTech</span>
+        <span class="exp-tag">Impact Fundraising</span>
+      </div>
+    </div>
+
+    <!-- Arborview Capital -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-period">Summer 2025</div>
+        <div class="exp-location">Washington, DC</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-company">Arborview Capital</div>
+        <div class="exp-role">MBA Summer Associate / ICM Mosaic Fellow — Sustainable Growth Equity Investor</div>
+        <ul class="exp-highlights">
+          <li>Conducted financial, market, and technical due diligence on growth-stage sustainability equity investments; built financial models and synthesized findings in investment memoranda for the investment committee.</li>
+          <li>Developed an exit strategy for a portfolio company by modeling exit valuation scenarios and identifying potential acquirers; built a KPI reporting framework for post-investment portfolio support.</li>
+          <li>Developed an investment thesis in energy efficiency and sustainable building materials through deep-dive market research, competitive landscape analysis, and emerging technology assessment.</li>
+        </ul>
+        <span class="exp-tag">Growth Equity</span>
+        <span class="exp-tag">Due Diligence</span>
+        <span class="exp-tag">Clean Energy</span>
+        <span class="exp-tag">Exit Modeling</span>
+      </div>
+    </div>
+
+    <!-- Jefferies -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-period">2021–2024</div>
+        <div class="exp-location">New York, NY</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-company">Jefferies LLC</div>
+        <div class="exp-role">LatAm Credit Research Analyst — Investment Bank</div>
+        <ul class="exp-highlights">
+          <li>Led research coverage on 94 LatAm corporates, quasi-sovereigns, and financials with primary coverage in Utilities, Petrochemicals, Pulp and Paper, and Protein sectors.</li>
+          <li>Published daily opportunistic investment recommendation reports including ESG considerations, relied on by 60+ emerging markets asset managers representing over $100bn in AUM.</li>
+          <li>Managed positioning of an up to $2bn balance sheet across Latin American corporate, quasi-sovereign, and sovereign-linked securities across energy, utilities, transportation, and SOE issuers.</li>
+          <li>Built advanced financial models including three-statement, DCF, restructuring, and valuation models, as well as debt sustainability and comparable company analysis.</li>
+          <li>Led investor research trips to Brazil, Peru, and Colombia, facilitating 40+ meetings with senior government officials, regulators, and executives across energy, utilities, and infrastructure.</li>
+          <li>Mentored and managed 10 interns annually, providing credit analysis instruction; led to full-time placement each year.</li>
+        </ul>
+        <span class="exp-tag">Credit Research</span>
+        <span class="exp-tag">LatAm EM</span>
+        <span class="exp-tag">ESG Integration</span>
+        <span class="exp-tag">Financial Modeling</span>
+        <span class="exp-tag">Client Advisory</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Academic Background</p>
+  <h2 class="section-title">Education &amp; <em>Research</em></h2>
+  <div class="edu-grid">
+
+    <div class="edu-card fade-in">
+      <div class="edu-years">2024–2026</div>
+      <div class="edu-sub">Philadelphia, PA</div>
+      <div class="edu-school">The Wharton School &amp; The Lauder Institute</div>
+      <div style="font-family:'Helvetica Neue',sans-serif;font-size:0.75rem;color:var(--sage);letter-spacing:1px;margin-bottom:12px;">University of Pennsylvania</div>
+      <div class="edu-degree">
+        Master of Business Administration<br>
+        <span style="font-size:0.85rem;">Major in Management</span><br><br>
+        Master of International Studies<br>
+        <span style="font-size:0.85rem;">Focus in Latin America, Spanish language concentration</span>
+      </div>
+      <ul class="edu-details">
+        <li>Investment Associate, Wharton Impact Investing Partners — VP of Fundraising &amp; Finance</li>
+        <li>Member: Wharton Women in Investing, Sustainable Business Club, Latin American Student Association</li>
+        <li>Research: Financing sustainable agriculture in Brazil; thesis on climate change adaptation in Chilean viticulture</li>
+      </ul>
+    </div>
+
+    <div class="edu-card fade-in">
+      <div class="edu-years">2017–2021</div>
+      <div class="edu-sub">Washington, DC</div>
+      <div class="edu-school">Georgetown University</div>
+      <div style="font-family:'Helvetica Neue',sans-serif;font-size:0.75rem;color:var(--sage);letter-spacing:1px;margin-bottom:12px;">Walsh School of Foreign Service</div>
+      <div class="edu-degree">
+        Bachelor of Science in Foreign Service<br>
+        <span style="font-size:0.85rem;">Major in International Economics, Minor in Spanish</span>
+      </div>
+      <ul class="edu-details">
+        <li>GPA 3.94/4.0 — Summa Cum Laude, Phi Beta Kappa</li>
+        <li>Honors in International Economics</li>
+        <li>Internships: Embassy of Colombia, U.S. African Development Foundation, U.S. Department of the Treasury</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <p class="section-label">Qualifications</p>
+  <h2 class="section-title">Credentials &amp; <em>Languages</em></h2>
+  <div class="cred-grid">
+
+    <div class="cred-section fade-in">
+      <h3>Certifications &amp; Licenses</h3>
+      <ul class="cert-list">
+        <li>
+          <div class="cert-icon">✓</div>
+          <div>
+            <strong>Chartered Financial Analyst (CFA) Charterholder</strong>
+            <span class="cert-note">Passed all three exams on first attempt · Top 10% of candidates on Levels I &amp; II</span>
+          </div>
+        </li>
+        <li>
+          <div class="cert-icon">✓</div>
+          <div>
+            <strong>Securities Industry Essentials (SIE) Exam</strong>
+          </div>
+        </li>
+        <li>
+          <div class="cert-icon">✓</div>
+          <div>
+            <strong>FINRA Series 7</strong>
+            <span class="cert-note">General Securities Representative</span>
+          </div>
+        </li>
+        <li>
+          <div class="cert-icon">✓</div>
+          <div>
+            <strong>FINRA Series 63</strong>
+            <span class="cert-note">Uniform Securities Agent State Law Exam</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="cred-section fade-in">
+      <h3>Languages</h3>
+      <div class="lang-grid">
+        <div class="lang-item">
+          <div class="lang-name">
+            <span>English</span>
+            <span class="lang-level">Native</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">
+            <span>Spanish</span>
+            <span class="lang-level">Professional Proficiency</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:90%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">
+            <span>Portuguese</span>
+            <span class="lang-level">Advanced</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:78%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">
+            <span>Italian</span>
+            <span class="lang-level">Intermediate</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:52%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">
+            <span>French</span>
+            <span class="lang-level">Beginning</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:22%"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's Connect</p>
+  <h2 class="contact-heading">Open to <em>conversations</em><br>in impact investing &amp; LatAm finance</h2>
+  <p class="contact-sub">
+    Whether you're working on emerging market credit, sustainable growth equity,
+    or climate finance in Latin America — I'd love to connect.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:ahuether@wharton.upenn.edu" class="contact-link">
+      <span>✉</span> ahuether@wharton.upenn.edu
+    </a>
+    <a href="https://www.linkedin.com/in/alexahuether/" target="_blank" rel="noopener" class="contact-link">
+      <span>in</span> linkedin.com/in/alexahuether
+    </a>
+    <a href="tel:+15209550124" class="contact-link">
+      <span>☎</span> +1 520-955-0124
+    </a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Alexa N. Huether, CFA &bull; Philadelphia, PA
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active nav highlighting
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.style.color = '');
+        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        if (active) active.style.color = '#c9a84c';
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => navObserver.observe(s));
+</script>
+</body>
+</html>
